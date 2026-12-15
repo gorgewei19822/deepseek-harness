@@ -40,7 +40,7 @@ if (values['check-toolchain']) {
   // installation dialog that `xcrun` opens on such a machine.
   const installed = process.platform === 'win32'
     ? run('dotnet', ['--version'], true)
-    : run('/usr/bin/xcode-select', ['--print-path'], true) && run('/usr/bin/xcrun', ['--find', 'swift'], true)
+    : run('/usr/bin/xcode-select', ['--print-path'], true) && run('/usr/bin/xcrun', ['--sdk', 'macosx', '--show-sdk-platform-path'], true) && run('/usr/bin/xcrun', ['--find', 'swift'], true)
   if (!installed) console.error('cua-animations: ' + (process.platform === 'win32' ? 'the .NET SDK' : 'the Swift toolchain') + ' is not installed')
   process.exit(installed ? 0 : 2)
 }
